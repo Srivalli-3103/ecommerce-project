@@ -16,10 +16,13 @@ export const protect = (
     res.status(401).json({ message: 'Not authorized, no token' });
     return;
   }
-
+const token = header.split(' ')[1];
+if(!token) {
+    res.status(401).json({ message: 'Not authorized, no token' });
+    return;
+  }
   try {
-    const token = header.split(' ')[1];
-    const decoded = jwt.verify(token, process.env.JWT_SECRET as string) as {
+    const decoded = jwt.verify(token, process.env.JWT_SECRET as string) as unknown as{
       id: string;
       role: string;
     };
